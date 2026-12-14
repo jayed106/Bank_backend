@@ -8,7 +8,7 @@ function connectDB() {
 
     })
     .catch(err=>{
-        console.log("DB not connected");
+        console.log("DB not connected here is the error",+err);
         process.exit(1);
     })
 }
