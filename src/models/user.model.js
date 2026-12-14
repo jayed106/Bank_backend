@@ -34,7 +34,7 @@ const userSchema = new mongoose.Schema(
 );
 
 userSchema.pre("save", async function name(next) {
-  if (!this.ismodified("password")) {
+  if (!this.isModified("password")) {
     return 
   }
   const hash = await bcrypt.hash(this.password, 10);

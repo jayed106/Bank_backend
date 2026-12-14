@@ -7,7 +7,7 @@ const jwt = require ("jsonwebtoken")
 *-POST api/auth/register
 */
 
-async function userRegisterController(req,req){
+async function userRegisterController(req,res){
     const{email,password,name}=req.body
     const isExists = await userModel.findOne({
         email:email
