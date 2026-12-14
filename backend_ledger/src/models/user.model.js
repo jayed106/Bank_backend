@@ -1,0 +1,50 @@
+const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+
+
+
+
+const userSchema = new mongoose.Schema(
+  {
+    email: {
+      type: String,
+      required: [true, "email is required for creating a user"],
+      trim: true,
+      lowercase: true,
+      match: [
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        "Please enter a valid email address",
+      ],
+      unique: [true, "email already exists"],
+    },
+    name: {
+      type: String,
+      required: [true, "name is required for creating account"],
+    },
+    password: {
+      type: String,
+      required: [true, "password is required for creating an account"],
+      minlength: [6, "passwords should contain more than 6 characters"],
+      select: false,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+userSchema.pre("save", async function name(next) {
+  if (!this.ismodified("password")) {
+    return next();
+  }
+  const hash = await bcrypt.hash(this.password, 10);
+  this.password = hash;
+  return next();
+});
+
+userSchema.methods.comparePassword = async function name(password) {
+  return await bcrypt.compare(password, this.password);
+};
+
+const userModel = mongoose.model("user", userModel);
+module.exports = userModel;
