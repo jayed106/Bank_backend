@@ -44,9 +44,12 @@ async function sendRegistrationEmail(userEmail,name){
     const subject= "Welcome to Backend of Bank !!";
     const text = `Hello ${name},\n\n Thank you for registering at Backend of the Bank.
     We're excited to have you on board! \n\n Best regard,\n The Backend of Bank Team`;
-    const html=`<p>Hello${name},</p><p>Thank you for registering at Backend of Bank. We're excited to have you on board!
+    const html=`<p>Hello ${name},</p><p>Thank you for registering at Backend of Bank. We're excited to have you on board!
     </p><p>Best regards,<br>The Backend of Bank Team</p>`;
     await sendEmail(userEmail,subject,text,html);
 }
 
-module.exports = sendEmail;
+module.exports = {
+  sendEmail,
+  sendRegistrationEmail
+};
